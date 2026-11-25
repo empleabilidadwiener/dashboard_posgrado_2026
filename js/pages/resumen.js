@@ -40,11 +40,14 @@ export async function loadResumenPage(container, data) {
 
   // KPIs clave desde columnas amarillas
   const empleabilidad = countWhere(data, ['Nivel de Empleabilidad Final'], v => v === 'si');
+  const satFormAliases = ['¿Cuál es tu nivel de satisfacción con la formación recibida en el programa de posgrado?'];
   const satisfFormacion = countWhere(
     data,
-    ['¿Cuál es tu nivel de satisfacción con la formación recibida en el programa de posgrado?'],
+    satFormAliases,
     v => v === 'muy satisfecho' || v === 'satisfecho'
   );
+  const satMuySat = countWhere(data, satFormAliases, v => v === 'muy satisfecho');
+  const satSat = countWhere(data, satFormAliases, v => v === 'satisfecho');
   const contribColAliases = ['¿En qué medida consideras que el programa de posgrado contribuyó a mejorar tu perfil profesional?'];
   const contribucion = countWhere(
     data,
@@ -60,27 +63,27 @@ export async function loadResumenPage(container, data) {
     kpiCard(
       'Empleabilidad (sobre PEA)',
       empleabilidad.total ? formatPercent(empleabilidad.match, empleabilidad.total, 1) : '—',
-      `${formatNumber(empleabilidad.match)} empleados de ${formatNumber(empleabilidad.total)} PEA`,
+      `${formatNumber(empleabilidad.match)} trabajando de ${formatNumber(empleabilidad.total)} en PEA (${formatNumber(empleabilidad.total - empleabilidad.match)} buscando empleo)`,
       'fas fa-briefcase',
       'kpi-featured'
     ),
     kpiCard(
       'Ingreso mensual promedio',
       salary ? `S/ ${formatNumber(salary.average)}` : '—',
-      salary ? `Base: ${formatNumber(salary.count)} con rango declarado` : 'Sin datos salariales',
+      salary ? `Promedio estimado sobre ${formatNumber(salary.count)} empleados con sueldo declarado` : 'Sin datos salariales',
       'fas fa-money-bill-wave'
     ),
     kpiCard(
       'Satisfacción con formación',
       satisfFormacion.total ? formatPercent(satisfFormacion.match, satisfFormacion.total, 1) : '—',
-      `${formatNumber(satisfFormacion.match)} de ${formatNumber(satisfFormacion.total)} respuestas válidas`,
+      `${formatNumber(satisfFormacion.match)} de ${formatNumber(satisfFormacion.total)} válidos (${formatNumber(satMuySat.match)} muy satisfecho · ${formatNumber(satSat.match)} satisfecho)`,
       'fas fa-thumbs-up'
     ),
     nps
       ? kpiCard(
-        'NPS Posgrado',
+        'NPS Posgrado (Recomendación UNW)',
         `${nps.nps > 0 ? '+' : ''}${nps.nps}`,
-        `${formatNumber(nps.promoters)} promotores · ${formatNumber(nps.detractors)} detractores (n=${formatNumber(nps.total)})`,
+        `Índice 0–10: ${formatNumber(nps.promoters)} promotores · ${formatNumber(nps.passives)} pasivos · ${formatNumber(nps.detractors)} detractores (n=${formatNumber(nps.total)})`,
         'fas fa-star'
       )
       : kpiCard('Preguntas del instrumento', formatNumber(questions.length), 'Configuradas en js/config.js', 'fas fa-clipboard-list')
@@ -90,13 +93,13 @@ export async function loadResumenPage(container, data) {
     kpiCard(
       'Muestra analizada',
       formatNumber(data.length),
-      `${formatNumber(programs.length)} programas · ${formatNumber(types.length)} tipos`,
+      `Egresados encuestados en ${formatNumber(programs.length)} programas y ${formatNumber(types.length)} tipos de posgrado`,
       'fas fa-users'
     ),
     kpiCard(
       'Población Activa (PEA)',
       peaActiva.total ? formatPercent(peaActiva.match, peaActiva.total, 1) : '—',
-      `${formatNumber(peaActiva.match)} PEA · ${formatNumber(peaActiva.total - peaActiva.match)} No PEA`,
+      `${formatNumber(peaActiva.match)} en PEA (trabajan o buscan) · ${formatNumber(peaActiva.total - peaActiva.match)} No PEA (estudios, salud u otros)`,
       'fas fa-user-check'
     ),
     kpiCard(
