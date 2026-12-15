@@ -16,11 +16,21 @@ import re
 import openpyxl
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_XLSX = os.path.join(ROOT_DIR, 'data', 'Base de Datos_Estudio de Egresados_Posgrado_V4_corregido.xlsx')
-DEFAULT_UNIV_XLSX = os.path.join(ROOT_DIR, 'data', 'Universo_Estudio de Empleabilidad Posgrado.xlsx')
+# Los Excel originales tienen datos personales: viven en data/privado/, que git ignora.
+DEFAULT_XLSX = os.path.join(ROOT_DIR, 'data', 'privado', 'Base de Datos_Estudio de Egresados_Posgrado_V4_corregido.xlsx')
+DEFAULT_UNIV_XLSX = os.path.join(ROOT_DIR, 'data', 'privado', 'Universo_Estudio de Empleabilidad Posgrado.xlsx')
 OUT_CSV = os.path.join(ROOT_DIR, 'data', 'respuestas_posgrado_2026.csv')
 OUT_JSON = os.path.join(ROOT_DIR, 'data', 'respuestas_posgrado_2026.json')
 OUT_UNIV_JSON = os.path.join(ROOT_DIR, 'data', 'universo_posgrado_2026.json')
+
+# Columnas que identifican a la persona: nunca se exportan al CSV ni al JSON públicos.
+PERSONALES = re.compile(r'^(nro dni|código$|nombres completos|apellidos|correo|celular|bríndanos tus datos)', re.I)
+DATO_EN_TEXTO = re.compile(r'[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,}|(?<!\d)(?:9\d{8}|\d{8})(?!\d)')
+
+
+def anonimizar(headers, rows):
+    keep = [h for h in headers if not PERSONALES.match(h)]
+    return keep, [{h: DATO_EN_TEXTO.sub('[dato retirado]', row.get(h, '')) for h in keep} for row in rows]
 
 
 def clean_header(value):
@@ -190,6 +200,9 @@ def main():
     else:
         in_path = args.input or DEFAULT_XLSX
         headers, rows = read_from_xlsx(in_path)
+
+    headers, rows = anonimizar(headers, rows)
+    if args.source == 'xlsx':
         write_csv(OUT_CSV, headers, rows)
 
     write_json(OUT_JSON, headers, rows)

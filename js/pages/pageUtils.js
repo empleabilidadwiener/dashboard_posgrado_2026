@@ -114,7 +114,10 @@ function extractRowValues(row, question, column, indicatorCols) {
   }
   const raw = column ? row[column] : '';
   if (raw === '' || raw == null) return [];
-  return (question.tipo === 'multi' ? splitMulti(raw) : [String(raw)]).map(cleanDisplayLabel).filter(Boolean);
+  return (question.tipo === 'multi' ? splitMulti(raw) : [String(raw)])
+    .map(cleanDisplayLabel)
+    .map(v => question.alias?.[window.DataLoader.normalize(v)] || v)
+    .filter(Boolean);
 }
 
 /** Devuelve el conteo de respuestas válidas de una pregunta (separando no especifica / prefiero no indicarlo). */

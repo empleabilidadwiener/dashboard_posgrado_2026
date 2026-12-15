@@ -20,7 +20,7 @@ Luego abrir `http://127.0.0.1:8080`.
 
 ### Actualización de datos
 
-Para regenerar `data/respuestas_posgrado_2026.csv` y `data/respuestas_posgrado_2026.json` desde la base Excel:
+Para regenerar `data/respuestas_posgrado_2026.csv` y `data/respuestas_posgrado_2026.json` desde la base Excel (guardada solo en local, en `data/privado/`, porque contiene datos personales; el script quita DNI, nombres, correo y celular al exportar):
 
 ```bash
 python3 tools/transformar_datos.py

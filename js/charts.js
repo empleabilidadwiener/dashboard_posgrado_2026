@@ -163,27 +163,6 @@ const Charts = {
     });
   },
 
-  _normalize100PercentStackedData(labels, datasets) {
-    if (!labels || !datasets || datasets.length === 0) return;
-    for (let i = 0; i < labels.length; i++) {
-      let sum = 0;
-      let maxIdx = -1;
-      let maxVal = -1;
-      for (let j = 0; j < datasets.length; j++) {
-        const val = datasets[j].data[i] || 0;
-        sum += val;
-        if (val > maxVal) {
-          maxVal = val;
-          maxIdx = j;
-        }
-      }
-      // Si la suma está cerca de 100 pero no es exacta (por redondeo)
-      if (sum > 0 && sum >= 95 && sum <= 105 && sum !== 100 && maxIdx !== -1) {
-        datasets[maxIdx].data[i] += (100 - sum);
-      }
-    }
-  },
-
   destroy(canvasId) {
     if (this.instances[canvasId]) {
       this.instances[canvasId].destroy();
@@ -587,11 +566,6 @@ const Charts = {
     if (!hasData) { this.showEmpty(canvasId, options.emptyMessage); return null; }
     this.hideEmpty(canvasId);
 
-    // Si es un gráfico de 100% apilado (max: 100 o sin max explícito), forzamos a que las sumas redondeadas den exactamente 100
-    if (!options.scales || !options.scales.y || options.scales.y.max === undefined || options.scales.y.max === 100) {
-      this._normalize100PercentStackedData(labels, datasets);
-    }
-
     const palette = options.colors || this.colors.mixed;
 
     const config = {
@@ -674,14 +648,6 @@ const Charts = {
     const hasData = labels && labels.length > 0 && datasets.some(ds => ds.data && ds.data.some(v => v > 0));
     if (!hasData) { this.showEmpty(canvasId, options.emptyMessage); return null; }
     this.hideEmpty(canvasId);
-
-    // Si es un gráfico de 100% apilado (max: 100), forzamos a que las sumas redondeadas den exactamente 100
-    if (options.scales && options.scales.x && options.scales.x.max === 100) {
-      this._normalize100PercentStackedData(labels, datasets);
-    } else if (!options.scales || !options.scales.x || options.scales.x.max === undefined || options.scales.x.max === 100) {
-      // Por defecto en createHorizontalStackedBarChart el max es 100 (línea 600 aprox)
-      this._normalize100PercentStackedData(labels, datasets);
-    }
 
     const palette = options.colors || this.colors.mixed;
 

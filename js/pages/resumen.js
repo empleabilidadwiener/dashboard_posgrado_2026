@@ -131,6 +131,7 @@ export async function loadResumenPage(container, data) {
       cfg.title,
       'Panorama general de la inserción laboral, ingresos, satisfacción y trayectoria profesional de los egresados de posgrado.'
     )}
+    <a class="btn-descargar-informe" href="informe/Informe_Encuesta_Posgrado_2026_UNW.pdf" download><i class="fas fa-file-pdf" aria-hidden="true"></i> Descargar informe (PDF)</a>
     <div class="resumen-hero-kpis">${heroKpis}</div>
     <div class="kpi-grid">${secondaryKpis}</div>
 

@@ -5765,3 +5765,24 @@ body.editing-mode-active [data-editable-id]:focus {
 .editor-toggle-wrap {
   display: none !important;
 }
+
+/* Descarga del informe ejecutivo, al inicio del Resumen */
+.btn-descargar-informe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 16px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: #000000;
+  color: #DCB17C;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-descargar-informe:hover,
+.btn-descargar-informe:focus-visible {
+  background: #1f1f1f;
+  color: #DCB17C;
+}

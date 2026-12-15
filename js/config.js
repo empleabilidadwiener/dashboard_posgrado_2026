@@ -1,8 +1,8 @@
 /*
  * config.js — Configuración central del Dashboard de Empleabilidad Posgrado 2026.
  *
- * Fuente oficial: data/Base de Datos_Estudio de Egresados_Posgrado_V4_corregido.xlsx
- * Universo oficial: data/Universo_Estudio de Empleabilidad Posgrado.xlsx
+ * Fuente oficial (local, no publicada): data/privado/Base de Datos_Estudio de Egresados_Posgrado_V4_corregido.xlsx
+ * Universo oficial (local, no publicado): data/privado/Universo_Estudio de Empleabilidad Posgrado.xlsx
  * Columnas configuradas según las columnas resaltadas en amarillo en la base
  * y el Instrumento oficial de Posgrado (VR_FINAL).
  */
@@ -17,7 +17,6 @@ window.POSGRADO_CONFIG = {
     encuestas: 'data/respuestas_posgrado_2026.json',
     csvEditable: 'data/respuestas_posgrado_2026.csv',
     universo: 'data/universo_posgrado_2026.json',
-    universoExcel: 'data/Universo_Estudio de Empleabilidad Posgrado.xlsx',
     evolutivo: null
   },
 
@@ -122,7 +121,16 @@ window.POSGRADO_CONFIG = {
       pagina: 'situacion-laboral',
       topN: 10,
       fullWidth: true,
-      excluir: ['No especifica', 'Sin dato']
+      excluir: ['No especifica', 'Sin dato'],
+      // Variantes genéricas del mismo empleador (las sedes concretas no se tocan).
+      alias: {
+        'hospital essalud': 'ESSALUD',
+        'seguro social de salud': 'ESSALUD',
+        'ministerio de salud': 'MINSA',
+        'miniterio de salud': 'MINSA',
+        'ministerio salud': 'MINSA',
+        'u norber wiener': 'U.Wiener'
+      }
     },
     {
       id: 'cargo_categorizado',

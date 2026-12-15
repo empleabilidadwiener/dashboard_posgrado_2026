@@ -19,3 +19,8 @@ js/config.local.js
 *.tmp
 *.log
 
+
+# Datos personales e informes editables (NUNCA SUBIR A GIT)
+data/privado/
+/Informe*
+*.pptx
